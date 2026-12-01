@@ -571,3 +571,38 @@ main { flex: 1; position: relative; z-index: 1; }
 @media (max-width: 480px) {
   .pg-vsl .hero { margin-top: 0; padding-top: 24px; }
 }
+
+/* =====================================================================
+   UPSELL · topo enxuto (celular primeiro)
+   O arco sai do upsell em todas as larguras: etapas + selo já fazem o papel
+   (manual: no máximo 3 elementos por peça).
+   ===================================================================== */
+.pg-upsell .bg-arco { display: none; }
+.pg-upsell .hero { margin-top: 0; padding-top: clamp(28px, 4vw, 44px); }
+
+@media (max-width: 760px) {
+  .pg-upsell .nav { padding-top: 20px; }
+  .pg-upsell .logo { width: 104px; }
+
+  /* etapas numa faixa compacta */
+  .pg-upsell .steps { padding-top: 18px; gap: 6px; }
+  .pg-upsell .step { gap: 6px; }
+  .pg-upsell .steps .key { width: 30px; height: 30px; border-radius: 9px; font-size: .875rem; }
+  .pg-upsell .steps .btn2 { border-width: 2px; box-shadow: 0 2px 0 var(--musgo); }
+  .pg-upsell .steps .btn3 { box-shadow: 0 2px 0 var(--terracota-escura); }
+  .pg-upsell .step .t3 { font-size: .8125rem; }
+  .pg-upsell .step-line { flex: 0 1 28px; min-width: 14px; }
+
+  /* o selo "1" repete a etapa: some no celular */
+  .pg-upsell .notif { display: none; }
+
+  .pg-upsell .hero { padding-top: 22px; }
+  .pg-upsell .hero .h1 { font-size: clamp(1.625rem, 1.2rem + 2.4vw, 2.25rem); }
+  .pg-upsell .hero .t1 { margin-top: 8px; font-size: 1rem; }
+  .pg-upsell .media-mini { margin-top: 18px; }
+  .pg-upsell .media-note { margin-top: 12px; }
+}
+@media (max-width: 480px) {
+  .pg-upsell .step .t3 { display: none; }
+  .pg-upsell .step-atual .t3 { display: inline; }
+}
