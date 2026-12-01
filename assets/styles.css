@@ -542,3 +542,23 @@ main { flex: 1; position: relative; z-index: 1; }
   .pg-vsl .hero .t1 { margin-top: 10px; font-size: 1rem; }
   .pg-vsl .media { margin-top: 22px; }
 }
+
+/* =====================================================================
+   UPSELL · mini VSL
+   ===================================================================== */
+.media-mini {
+  max-width: 760px;
+  margin-top: clamp(24px, 3.5vw, 40px);
+}
+@media (max-width: 480px) {
+  .pg-upsell .hero .t1 { font-size: 1rem; }
+  .media-mini { margin-top: 20px; }
+}
+/* celular primeiro: no upsell o vídeo sobe para a primeira tela */
+@media (max-width: 480px) {
+  .pg-upsell .steps { padding-top: 22px; }
+  .pg-upsell .bg-arco { display: none; }
+  .pg-upsell .hero { margin-top: 0; padding-top: 22px; }
+  .pg-upsell .notif { width: 48px; height: 48px; font-size: 1.375rem; margin-bottom: 14px; box-shadow: 0 0 0 6px rgba(184, 92, 56, .12); }
+  .pg-upsell .hero .t1 { margin-top: 8px; }
+}

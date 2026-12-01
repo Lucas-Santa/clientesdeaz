@@ -29,6 +29,7 @@ Cole o embed do player dentro de `<div class="media" id="vsl">` em `index.html`.
 ## Placeholders a trocar (textos entre `{{ }}`)
 
 **index.html:** H1 e H2 já preenchidos com o Par A (os pares B e C estão num comentário logo acima do H1, prontos para troca).
+**upsell.html (mini VSL):** cole o embed dentro de `<div class="media media-mini" id="vsl-upsell">`.
 **upsell.html:** subtítulo, nome do produto 2, 3 benefícios, preço "de" e "por", imagem do produto
 (tire a classe `media-vazia` e coloque `<img class="offer-img" src="assets/produto-2.jpg" alt="...">`).
 **obrigado.html:** subtítulo, textos dos 3 passos, e-mail de suporte.
