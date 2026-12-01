@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oferta especial · Clientes de A a Z</title>
+  <meta name="description" content="Sua compra foi confirmada.">
+  <meta name="theme-color" content="#3D4530">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="pg-upsell">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Clientes de A a Z">
+      <span class="logo-word">clientes</span>
+      <span class="logo-az"><b>A</b><b>Z</b></span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <ol class="steps" aria-label="Etapas da compra">
+      <li class="step step-on"><span class="key btn2">A</span><span class="t3">Compra confirmada</span></li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step step-on step-atual"><span class="key btn3">2</span><span class="t3">Oferta especial</span></li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step step-off"><span class="key key-off">Z</span><span class="t3">Acesso</span></li>
+    </ol>
+
+    <section class="hero">
+      <div class="bg-arco" aria-hidden="true"></div>
+      <span class="notif" aria-hidden="true">1</span>
+      <h1 class="h1">Sua compra foi confirmada!</h1>
+      <p class="t1">{{Antes de acessar, preparamos uma oferta que só aparece nesta página}}</p>
+    </section>
+
+    <section class="offer" aria-labelledby="offer-title">
+      <div class="media media-vazia">
+        <!-- {{imagem do produto 2}}: tire a classe media-vazia e coloque <img class="offer-img" src="assets/produto-2.jpg" alt="..."> -->
+      </div>
+      <div class="offer-body">
+        <span class="tag">Só nesta página</span>
+        <h2 class="h2" id="offer-title">{{Nome do produto 2}}</h2>
+        <ul class="benefits">
+          <li><span class="ico ico-check" aria-hidden="true"></span><p class="t2">{{Benefício 1 do produto 2}}</p></li>
+          <li><span class="ico ico-check" aria-hidden="true"></span><p class="t2">{{Benefício 2 do produto 2}}</p></li>
+          <li><span class="ico ico-check" aria-hidden="true"></span><p class="t2">{{Benefício 3 do produto 2}}</p></li>
+        </ul>
+        <div class="price">
+          <span class="t3">de <s class="ph">{{R$ 000}}</s> por</span>
+          <span class="h3">{{R$ 00}} <small>à vista</small></span>
+        </div>
+        <a class="btn" data-link="upsell-sim" href="#UPSELL_SIM">Sim, quero adicionar</a>
+        <a class="lnk offer-decline" data-link="upsell-nao" href="obrigado.html">Não, obrigado. Quero seguir só com o que comprei.</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="t3">© 2026 Clientes de A a Z. Todos os direitos reservados.</p>
+      <nav aria-label="Links legais">
+        <a class="lnk" href="#TERMOS">Termos de uso</a>
+        <a class="lnk" href="#PRIVACIDADE">Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

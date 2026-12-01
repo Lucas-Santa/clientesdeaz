@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obrigado · Clientes de A a Z</title>
+  <meta name="description" content="Tudo certo com a sua compra.">
+  <meta name="theme-color" content="#3D4530">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="pg-obrigado">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Clientes de A a Z">
+      <span class="logo-word">clientes</span>
+      <span class="logo-az"><b>A</b><b>Z</b></span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="bg-arco" aria-hidden="true"></div>
+      <div class="az" aria-hidden="true">
+        <span class="key btn2">A</span>
+        <span class="step-line"></span>
+        <span class="key btn3">Z</span>
+      </div>
+      <h1 class="h1">Tudo certo! Seu caminho começa agora.</h1>
+      <p class="t1">{{Enviamos os dados de acesso para o seu e-mail. Veja os próximos passos:}}</p>
+    </section>
+
+    <ol class="cards" aria-label="Próximos passos">
+      <li class="card">
+        <span class="key btn2">1</span>
+        <h3 class="h3">Abra seu e-mail</h3>
+        <p class="t2">{{Procure a mensagem com seu login. Se não achar, olhe no spam ou em promoções.}}</p>
+      </li>
+      <li class="card">
+        <span class="key btn2">2</span>
+        <h3 class="h3">Acesse a área de membros</h3>
+        <p class="t2">{{Entre com o e-mail da compra e comece pela primeira aula.}}</p>
+      </li>
+      <li class="card">
+        <span class="key btn3">3</span>
+        <h3 class="h3">Entre na comunidade</h3>
+        <p class="t2">{{Tire dúvidas e acompanhe quem está no mesmo caminho que você.}}</p>
+      </li>
+    </ol>
+
+    <div class="done-cta">
+      <a class="btn" data-link="area-membros" href="#AREA_MEMBROS">Acessar área de membros</a>
+      <p class="t3">Dúvidas? Fale com a gente em <a class="lnk" data-link="suporte" href="#SUPORTE">{{suporte@email.com}}</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="t3">© 2026 Clientes de A a Z. Todos os direitos reservados.</p>
+      <nav aria-label="Links legais">
+        <a class="lnk" href="#TERMOS">Termos de uso</a>
+        <a class="lnk" href="#PRIVACIDADE">Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

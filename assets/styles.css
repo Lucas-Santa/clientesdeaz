@@ -1,0 +1,544 @@
+/* Clientes de A a Z · design system
+   Fonte única: Outfit. Paleta do Manual de Marca 2026. */
+
+:root {
+  /* paleta oficial */
+  --musgo: #3D4530;      /* cor principal */
+  --vinho: #5A2230;      /* apoio forte */
+  --terracota: #B85C38;  /* destaque */
+  --salvia: #A3A47E;     /* apoio suave */
+  --creme: #F2EBDF;      /* fundo da marca */
+
+  /* derivados usados no manual */
+  --papel: #F8F6F3;      /* fundo claro das páginas do manual */
+  --areia: #E7E2DC;      /* painel lateral do manual */
+  --texto: #45463F;      /* texto corrido */
+  --texto-suave: #6E6D66;
+  --linha: #E3DED6;
+
+  /* fundo */
+  --bg: var(--papel);
+  --arco-opacidade: .9;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, svg, video, iframe { display: block; max-width: 100%; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, #FBFAF8 0%, rgba(251, 250, 248, 0) 60%),
+    linear-gradient(180deg, var(--papel) 0%, var(--creme) 100%);
+  color: var(--texto);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== fundo: arco pontilhado (elemento da marca) =====
+   Fica dentro do .hero, como uma coroa acima do título.
+   --arco-w controla o tamanho; o espaço do hero acompanha. */
+.bg-arco {
+  --arco-w: min(1000px, 92vw);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--arco-w);
+  aspect-ratio: 1200 / 200;
+  transform: translateX(-50%);
+  background: url("arco.svg") center / contain no-repeat;
+  opacity: var(--arco-opacidade);
+  pointer-events: none;
+  z-index: -1;
+}
+.pg-upsell .bg-arco { --arco-w: min(560px, 86vw); }
+.pg-obrigado .bg-arco { --arco-w: min(620px, 88vw); }
+
+/* =====================================================================
+   ETAPA 3 · estrutura, componentes e tipografia
+   ===================================================================== */
+
+:root {
+  /* tipografia: Outfit é a única família da marca */
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  --fs-h1: clamp(2rem, 1.35rem + 2.9vw, 3.5rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --fs-t1: clamp(1.0625rem, .98rem + .45vw, 1.3125rem);
+  --fs-t2: 1rem;
+  --fs-t3: .875rem;
+
+  /* superfícies */
+  --surface: #FFFDF9;
+  --terracota-escura: #8F4426;   /* "base" da tecla */
+  --musgo-escuro: #2C3223;
+
+  /* forma */
+  --r-sm: 10px;
+  --r-key: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+
+  --shadow-card: 0 1px 0 rgba(61, 69, 48, .04), 0 24px 48px -24px rgba(61, 69, 48, .28);
+  --shadow-media: 0 30px 60px -30px rgba(44, 50, 35, .55);
+
+  --container: 1080px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+body {
+  font-family: var(--font);
+  font-weight: var(--w-regular);
+  font-size: var(--fs-t2);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+main { flex: 1; position: relative; z-index: 1; }
+
+/* ---------- tags tipadas ---------- */
+.h1 {
+  margin: 0;
+  font-weight: var(--w-semibold);
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+  letter-spacing: -.022em;
+  color: var(--musgo);
+  text-wrap: balance;
+}
+.h2 {
+  margin: 0;
+  font-weight: var(--w-semibold);
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--musgo);
+}
+.h3 {
+  margin: 0;
+  font-weight: var(--w-semibold);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--musgo);
+}
+.t1 {
+  margin: 0;
+  font-weight: var(--w-regular);
+  font-size: var(--fs-t1);
+  line-height: 1.5;
+  color: var(--texto);
+  text-wrap: pretty;
+}
+.t2 { margin: 0; font-size: var(--fs-t2); line-height: 1.55; color: var(--texto); }
+.t3 { margin: 0; font-size: var(--fs-t3); line-height: 1.45; color: var(--texto-suave); }
+
+
+/* ---------- ícones (slots reservados p/ etapa 4) ---------- */
+.ico {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -.2em;
+  background: center / contain no-repeat;
+}
+
+/* ---------- botão principal (tecla terracota) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 64px;
+  padding: 0 2.1em;
+  border: 0;
+  border-radius: var(--r-key);
+  background: var(--terracota);
+  color: var(--creme);
+  font: var(--w-semibold) clamp(1.0625rem, 1rem + .3vw, 1.1875rem)/1.2 var(--font);
+  letter-spacing: .005em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--terracota-escura), 0 18px 32px -14px rgba(143, 68, 38, .55);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn:hover { background: #C2643F; transform: translateY(-1px); box-shadow: 0 6px 0 var(--terracota-escura), 0 22px 36px -14px rgba(143, 68, 38, .6); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--terracota-escura), 0 8px 16px -10px rgba(143, 68, 38, .5); }
+.btn:focus-visible, .lnk:focus-visible { outline: 3px solid var(--musgo); outline-offset: 4px; }
+
+/* ---------- teclas (elemento da marca) ---------- */
+.key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font: var(--w-semibold) 1.125rem/1 var(--font);
+}
+.btn2 {              /* tecla A: contorno musgo, base aparente */
+  background: var(--papel);
+  color: var(--musgo);
+  border: 2.5px solid var(--musgo);
+  box-shadow: 0 3px 0 var(--musgo);
+}
+.btn3 {              /* tecla Z: terracota cheia */
+  background: var(--terracota);
+  color: var(--creme);
+  box-shadow: 0 3px 0 var(--terracota-escura);
+}
+.key-off {           /* etapa futura, ainda não alcançada */
+  background: transparent;
+  color: var(--salvia);
+  border: 2px dashed var(--salvia);
+}
+
+/* ---------- links ---------- */
+.lnk {
+  color: var(--texto-suave);
+  text-decoration: underline;
+  text-decoration-color: rgba(110, 109, 102, .35);
+  text-underline-offset: 3px;
+  transition: color .15s;
+}
+.lnk:hover { color: var(--musgo); text-decoration-color: currentColor; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 44px) var(--gutter) 0;
+}
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--musgo);
+  line-height: 1;
+}
+/* wordmark provisório em texto; na etapa 4 vira o SVG oficial (celular no lugar do i) */
+.logo-word { font-weight: var(--w-semibold); font-size: 1.75rem; letter-spacing: -.02em; }
+.logo-az {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-weight: var(--w-semibold);
+  font-size: .9rem;
+}
+.logo-az::after { content: ""; order: 1; width: 44px; height: 4px; background: radial-gradient(circle, var(--terracota) 1.3px, transparent 1.7px) 0 50% / 6px 4px repeat-x; }
+.logo-az b:last-child { order: 2; }
+
+/* ---------- hero ---------- */
+.hero {
+  --arco-w: min(1000px, 92vw);
+  position: relative;
+  z-index: 0;
+  text-align: center;
+  margin-top: clamp(24px, 3.5vw, 44px);
+  /* altura do arco até as pontas (88%) + respiro */
+  padding-top: calc(var(--arco-w) / 6 * .88 + clamp(20px, 2.5vw, 32px));
+}
+.pg-upsell .hero { --arco-w: min(560px, 86vw); margin-top: clamp(8px, 1.5vw, 16px); }
+.pg-obrigado .hero { --arco-w: min(620px, 88vw); }
+.hero .h1 { max-width: 15em; margin-inline: auto; }
+.hero .t1 { max-width: 36em; margin: clamp(14px, 1.6vw, 20px) auto 0; }
+
+
+/* ---------- media (player da VSL) ---------- */
+.media {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  margin: clamp(32px, 4.5vw, 52px) auto 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background:
+    radial-gradient(90% 120% at 50% 0%, #4A533B 0%, var(--musgo) 55%, var(--musgo-escuro) 100%);
+  box-shadow: var(--shadow-media), inset 0 0 0 1px rgba(242, 235, 223, .08);
+}
+.media > iframe,
+.media > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.media-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  margin-top: 16px;
+}
+
+/* ---------- cta (aparece no pitch) ---------- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(32px, 4vw, 44px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+.cta .t3 { display: flex; align-items: center; gap: .45em; }
+.cta[hidden] { display: none; }
+.cta.is-in { animation: cta-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes cta-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* espaço inferior quando o cta ainda não apareceu */
+.pg-vsl main { padding-bottom: clamp(56px, 7vw, 96px); }
+.pg-vsl main:has(.cta:not([hidden])) { padding-bottom: 0; }
+
+/* ---------- steps (upsell) ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: clamp(40px, 5vw, 56px);
+}
+.step { display: flex; align-items: center; gap: 10px; }
+.step .t3 { color: var(--musgo); font-weight: var(--w-medium); white-space: nowrap; }
+.step-off .t3 { color: var(--salvia); }
+.step-line {
+  flex: 0 1 72px;
+  min-width: 24px;
+  height: 4px;
+  background: radial-gradient(circle, var(--terracota) 1.6px, transparent 2px) 0 50% / 10px 4px repeat-x;
+}
+
+/* ---------- notificação "1" ---------- */
+.notif {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: var(--terracota);
+  color: var(--creme);
+  font: var(--w-semibold) 1.875rem/1 var(--font);
+  box-shadow: 0 0 0 8px rgba(184, 92, 56, .12), 0 14px 28px -12px rgba(143, 68, 38, .6);
+}
+
+
+/* ---------- offer (upsell) ---------- */
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  max-width: 980px;
+  margin: clamp(36px, 4.5vw, 56px) auto clamp(56px, 7vw, 96px);
+  padding: clamp(16px, 2.4vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.offer .media {
+  margin: 0;
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-md);
+  background: var(--areia);
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+}
+.offer-img { width: 100%; height: 100%; object-fit: cover; }
+.offer-body { padding: clamp(4px, 1vw, 12px) clamp(4px, 2vw, 24px) clamp(4px, 1vw, 12px) 0; }
+.tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(90, 34, 48, .08);
+  color: var(--vinho);
+  font-weight: var(--w-semibold);
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.offer .h2 { margin-bottom: 20px; }
+.benefits { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; }
+.benefits li { display: flex; align-items: flex-start; gap: 12px; }
+.benefits .ico { width: 22px; height: 22px; margin-top: 1px; }
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 22px;
+  margin-bottom: 22px;
+  border-top: 1px solid var(--linha);
+}
+.price .t3 s { text-decoration-thickness: 1.5px; }
+.price .h3 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); letter-spacing: -.02em; }
+.price .h3 small { font-size: .5em; font-weight: var(--w-medium); color: var(--texto-suave); letter-spacing: 0; }
+.offer .btn { width: 100%; }
+.offer-decline { display: block; margin-top: 16px; text-align: center; font-size: var(--fs-t3); }
+
+/* ---------- obrigado ---------- */
+.az {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.az .key { width: 60px; height: 60px; border-radius: 16px; font-size: 1.5rem; }
+.az .step-line { flex: none; width: 120px; }
+
+.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 26px 30px;
+  background: var(--surface);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+.card .key { margin-bottom: 10px; }
+
+.done-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: clamp(36px, 4.5vw, 52px) 0 clamp(56px, 7vw, 96px);
+  text-align: center;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--linha);
+}
+.footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-block: 22px 26px;
+}
+.footer nav { display: flex; gap: 20px; }
+.footer .lnk { font-size: var(--fs-t3); }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 760px) {
+  .offer { grid-template-columns: 1fr; }
+  .offer .media { aspect-ratio: 16 / 10; }
+  .offer-body { padding: 4px 4px 8px; }
+  .cards { grid-template-columns: 1fr; }
+  .card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 16px; padding: 22px 20px; }
+  .card .key { margin: 0; }
+  .card .h3 { flex: 1; }
+  .card .t2 { flex-basis: 100%; }
+  .btn { width: 100%; padding: 0 1.4em; }
+  .done-cta .btn, .cta .btn { max-width: 420px; }
+  .media { border-radius: 14px; }
+  .footer .wrap { justify-content: center; text-align: center; }
+}
+@media (max-width: 480px) {
+  .step .t3 { display: none; }
+  .step-atual .t3 { display: inline; }
+  .steps { gap: 8px; }
+  .step-line { flex-basis: 40px; }
+  .az .step-line { width: 72px; }
+  .az .key { width: 52px; height: 52px; font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta.is-in { animation: none; }
+  .btn { transition: none; }
+}
+
+/* =====================================================================
+   ETAPA 4 · assets
+   ===================================================================== */
+.logo {
+  width: 152px;
+  aspect-ratio: 3626 / 1391;
+  background: url("logo.svg") center / contain no-repeat;
+}
+.logo-word, .logo-az { display: none; }
+
+.ico-som { background-image: url("ico-som.svg"); }
+.ico-cadeado { background-image: url("ico-cadeado.svg"); width: 1em; height: 1em; }
+.ico-seta { background-image: url("ico-seta.svg"); width: 1.2em; height: 1.2em; transition: transform .15s ease; }
+.btn:hover .ico-seta { transform: translateX(3px); }
+.ico-check { background-image: url("ico-check.svg"); }
+
+/* imagem do produto 2 ainda não enviada: espaço reservado com marca d'água da tecla */
+.media-vazia::before {
+  content: "imagem do produto";
+  padding: 10px 16px;
+  border: 2px dashed var(--salvia);
+  border-radius: var(--r-key);
+  color: var(--texto-suave);
+  font-size: var(--fs-t3);
+}
+@media (max-width: 760px) { .logo { width: 128px; } }
+
+/* =====================================================================
+   COPY · H1 longa (Par A) e destaque do valor
+   ===================================================================== */
+.hero .h1-longo {
+  max-width: 22em;
+  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.875rem);
+  line-height: 1.12;
+}
+.destaque {
+  color: var(--terracota);
+  white-space: nowrap;
+}
+.hero .t1 { text-wrap: balance; }
+/* no celular o vídeo precisa aparecer cedo: hero mais compacto */
+@media (max-width: 480px) {
+  .pg-vsl .hero { margin-top: 12px; padding-top: calc(var(--arco-w) / 6 * .88 + 14px); }
+  .pg-vsl .hero .t1 { margin-top: 10px; font-size: 1rem; }
+  .pg-vsl .media { margin-top: 22px; }
+}
