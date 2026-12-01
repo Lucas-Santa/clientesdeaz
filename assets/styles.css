@@ -562,3 +562,12 @@ main { flex: 1; position: relative; z-index: 1; }
   .pg-upsell .notif { width: 48px; height: 48px; font-size: 1.375rem; margin-bottom: 14px; box-shadow: 0 0 0 6px rgba(184, 92, 56, .12); }
   .pg-upsell .hero .t1 { margin-top: 8px; }
 }
+
+/* VSL: sem logo e sem arco, o H1 abre a página */
+.pg-vsl .hero {
+  margin-top: 0;
+  padding-top: clamp(28px, 5vw, 64px);
+}
+@media (max-width: 480px) {
+  .pg-vsl .hero { margin-top: 0; padding-top: 24px; }
+}
