@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/styles.css?v=202612010640">
-  <script src="assets/app.js?v=202612010640" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=202612031340">
+  <script src="assets/app.js?v=202612031340" defer></script>
 </head>
 <body class="pg-vsl">
 
@@ -27,15 +27,20 @@
       <h1 class="h1 h1-longo">Você já faz de graça algo que te pagariam até <span class="destaque">R$&nbsp;3.000 por&nbsp;mês</span> pra fazer, aprenda a sacar esse dinheiro.</h1>
       <p class="t1">Toque no play e veja como transformar isso num segundo salário, usando só o celular.</p>
 
-      <!-- VSL: cole aqui o embed do player (iframe ou video) quando o vídeo estiver pronto -->
+      <!-- VSL: cole aqui DENTRO o código de incorporação do VTurb (teste A/B com os 3 leads ou um vídeo só).
+           Os IDs e minutagens de cada lead ficam em assets/app.js (CONFIG.VIDEOS). -->
       <div class="media" id="vsl" aria-label="Vídeo de apresentação"></div>
 
       <p class="t3 media-note"><span class="ico ico-som" aria-hidden="true"></span>Ative o som e assista até o final</p>
     </section>
 
-    <!-- aparece em PITCH_SECONDS (assets/app.js) -->
+    <!-- botão branco aparece no pitch do lead; o verde (nova oferta) aparece 30s depois (assets/app.js) -->
     <section class="cta" id="cta" hidden>
-      <a class="btn" data-link="checkout" href="#CHECKOUT">Quero começar agora<span class="ico ico-seta" aria-hidden="true"></span></a>
+      <div class="cta-oferta" id="btn-verde" hidden>
+        <p class="cta-tag">Condição especial liberada</p>
+        <a class="btn btn-verde" data-link="checkout-verde" href="#">Quero aproveitar por R$&nbsp;247<span class="ico ico-seta" aria-hidden="true"></span></a>
+      </div>
+      <a class="btn btn-branco" data-link="checkout-branco" href="#">Quero começar agora<span class="ico ico-seta" aria-hidden="true"></span></a>
       <p class="t3"><span class="ico ico-cadeado" aria-hidden="true"></span>Pagamento seguro · acesso imediato</p>
     </section>
   </main>

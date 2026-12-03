@@ -77,6 +77,9 @@ body {
   /* superfícies */
   --surface: #FFFDF9;
   --terracota-escura: #8F4426;   /* "base" da tecla */
+  --verde: #3F7A3A;             /* botão verde da VSL (nova oferta) */
+  --verde-escuro: #2A5427;      /* base da tecla verde */
+  --branco: #FFFFFF;
   --musgo-escuro: #2C3223;
 
   /* forma */
@@ -606,3 +609,64 @@ main { flex: 1; position: relative; z-index: 1; }
   .pg-upsell .step .t3 { display: none; }
   .pg-upsell .step-atual .t3 { display: inline; }
 }
+
+/* =====================================================================
+   VSL · dois botões de checkout
+   Branco (R$ 297) aparece no pitch; verde (R$ 247) aparece 30s depois, acima dele.
+   ===================================================================== */
+.cta { width: 100%; }
+.cta .btn { width: 100%; max-width: 460px; }
+
+.cta-oferta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 6px;
+}
+.cta-oferta[hidden] { display: none; }
+.cta-oferta.is-in { animation: cta-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+
+.cta-tag {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(63, 122, 58, .12);
+  color: var(--verde-escuro);
+  font: var(--w-medium, 500) .875rem/1.2 var(--font);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.btn-verde {
+  background: var(--verde);
+  color: var(--branco);
+  box-shadow: 0 5px 0 var(--verde-escuro), 0 18px 32px -14px rgba(42, 84, 39, .6);
+}
+.btn-verde:hover { background: #468742; box-shadow: 0 6px 0 var(--verde-escuro), 0 22px 36px -14px rgba(42, 84, 39, .65); }
+.btn-verde:active { box-shadow: 0 1px 0 var(--verde-escuro), 0 8px 16px -10px rgba(42, 84, 39, .5); }
+
+.btn-branco {
+  background: var(--branco);
+  color: var(--musgo);
+  box-shadow: inset 0 0 0 2px var(--musgo), 0 5px 0 var(--musgo), 0 18px 32px -16px rgba(61, 69, 48, .45);
+}
+.btn-branco:hover { background: var(--branco); box-shadow: inset 0 0 0 2px var(--musgo), 0 6px 0 var(--musgo), 0 22px 36px -16px rgba(61, 69, 48, .5); }
+.btn-branco:active { box-shadow: inset 0 0 0 2px var(--musgo), 0 1px 0 var(--musgo), 0 8px 16px -10px rgba(61, 69, 48, .4); }
+.btn-branco .ico-seta { background-image: url("ico-seta-musgo.svg"); }
+
+/* quando a oferta verde aparece, o branco vira a opção secundária */
+.cta:has(.cta-oferta:not([hidden])) .btn-branco { min-height: 56px; font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .cta { padding-left: 4px; padding-right: 4px; }
+  .cta .btn { max-width: 100%; padding: 0 1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-oferta.is-in { animation: none; }
+}
+
+/* player do VTurb dentro do bloco da VSL: o player define a própria proporção */
+.media:has(vturb-smartplayer) { aspect-ratio: auto; background: none; box-shadow: none; }
+.media vturb-smartplayer { display: block; width: 100%; margin: 0 auto; }

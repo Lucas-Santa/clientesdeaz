@@ -11,20 +11,23 @@ Três páginas estáticas, sem framework e sem build. Para publicar, suba a past
 
 ## Onde configurar (um lugar só: `assets/app.js`, bloco `CONFIG`)
 
-- `PITCH_SECONDS`: segundo do vídeo em que o botão aparece (ex.: `754` = 12min34s). Com `null`, o botão aparece direto.
-- `CHECKOUT_URL`: link do checkout (botão da VSL).
-- `UPSELL_SIM_URL`: link de compra do upsell (1 clique da plataforma).
-- `UPSELL_NAO_URL`: para onde vai quem recusa (padrão: `obrigado.html`).
-- `AREA_MEMBROS_URL` e `SUPORTE_URL`.
+- `VIDEOS`: um item por lead, com o ID do vídeo no VTurb, o segundo do pitch e a UTM do lead.
+  - Lead 1 · 17:32,8 (`1052.8`) · Lead 2 · 17:53,6 (`1073.6`) · Lead 3 · 18:06,6 (`1086.6`)
+- `ATRASO_BOTAO_VERDE`: segundos entre o botão branco e o verde (padrão `30`).
+- `CHECKOUT_BRANCO_URL` (R$ 297) e `CHECKOUT_VERDE_URL` (R$ 247, nova oferta), na Zouti.
+- `UPSELL_SIM_URL`, `UPSELL_NAO_URL`, `AREA_MEMBROS_URL` e `SUPORTE_URL`.
 
-Quem já viu o pitch uma vez e volta à página vê o botão direto.
+Como funciona na VSL: no pitch do lead aparece o botão branco; 30s depois aparece o verde, acima dele.
+Quem já chegou numa etapa e volta à página vê os botões daquela etapa direto.
+Os checkouts recebem as UTMs da página e, se a página não tiver `utm_content`, recebem `utm_content=lead1/2/3`.
 
-## Como colocar o vídeo
+## Como colocar o vídeo (VTurb)
 
-Cole o embed do player dentro de `<div class="media" id="vsl">` em `index.html`.
-- Com `<video>` nativo, o botão segue o tempo real do vídeo.
-- Com player em iframe (YouTube, Vimeo, Panda, VTurb), o tempo conta a partir do carregamento da página.
-  Panda e VTurb também têm a função própria de "exibir elemento no tempo X"; se preferir usá-la, aponte para `#cta`.
+Cole o código de incorporação do VTurb dentro de `<div class="media" id="vsl">` em `index.html`.
+Pode ser o código do teste A/B com os 3 vídeos: o site descobre qual ID carregou e usa a minutagem dele.
+No VTurb não é preciso configurar "Mostrar conteúdo oculto" nem script de delay: o site já faz isso.
+
+Testes: `?pitch=5` simula o branco em 5s e o verde 30s depois. Sem player colado, os dois botões aparecem direto (prévia).
 
 ## Placeholders a trocar (textos entre `{{ }}`)
 
